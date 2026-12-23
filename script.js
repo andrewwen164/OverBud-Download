@@ -12,6 +12,11 @@ function showLook() {
   look.src = `img/looks/${who}-${hat}-${outfit}.webp`;
   look.alt = NAMES[who] + (worn.length ? " wearing " + worn.join(" and ") : "");
   document.getElementById("look-ghost").textContent = NAMES[who];
+  // Hoot is made of paper, so his items are too.
+  for (const choice of picker.querySelectorAll("[name=hat], [name=outfit]")) {
+    const card = choice.parentElement.querySelector("img");
+    if (card) card.src = `img/${who === "owl" ? "paper/" : ""}${choice.value}.webp`;
+  }
 }
 picker.addEventListener("change", showLook);
 showLook(); // A browser may restore an earlier choice after a reload.
