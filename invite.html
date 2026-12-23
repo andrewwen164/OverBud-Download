@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your OverBud invite</title>
+<meta name="description" content="A friend invited you to AI tips in OverBud.">
+<link rel="icon" href="img/overbud.ico" sizes="any">
+<link rel="icon" href="img/overbud.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="img/overbud.svg" alt="" width="40" height="40">OverBud</a>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="pitch">
+    <h1>A friend got you AI tips</h1>
+    <p>After some deaths, your buddy puts on a cap and robe and gives you one short tip. Your friend pays for the tips, so they're free for you.</p>
+    <ol>
+      <li><a href="./#install">Install OverBud</a>, or update it if you have an older version. Open it once.</li>
+      <li>Come back to this page and press the button. If your browser asks, choose <b>Open OverBud</b>.</li>
+    </ol>
+    <p id="ready"><a class="start" id="open"><span>Turn on AI tips</span></a></p>
+    <p id="broken" hidden><b>This link is incomplete.</b> Ask your friend to send it again.</p>
+    <p class="small">For each tip, five screenshots of your game go through your friend's tip helper to OpenAI. OverBud asks you before it starts, and you can stop at any time in Settings. This link is only for you, so please don't share it.</p>
+  </div>
+  <div class="stage">
+    <img class="buddy float" src="img/pip_teaching.webp" width="720" height="780" alt="Pip in a graduate cap and robe, holding a pointer">
+    <span class="podium" aria-hidden="true"></span>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>OverBud is an independent fan project. It isn't made, endorsed or supported by Blizzard Entertainment. Overwatch is a trademark of Blizzard Entertainment, Inc.</p>
+</footer>
+
+<script>
+"use strict";
+// The code is after the # in the address. Browsers don't send that part to the website.
+const code = /^#([0-9a-f]{32})$/.exec(location.hash)?.[1];
+if (code) document.getElementById("open").href = `overbud://invite/${code}`;
+document.getElementById("ready").hidden = !code;
+document.getElementById("broken").hidden = Boolean(code);
+</script>
+</body>
+</html>
