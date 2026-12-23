@@ -78,7 +78,7 @@ label input:focus-visible + span { border-color: var(--cyan); background-color: 
 .game .stage { grid-template-rows: 124px auto; align-items: end; }
 
 .ai { background: var(--night); grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-.ai img { width: min(100%, 340px); justify-self: center; }
+.ai img { width: min(100%, 460px); justify-self: center; }
 .ai p { color: var(--haze); }
 
 .install { background: var(--yellow); color: var(--brown); grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
@@ -111,7 +111,8 @@ footer p { margin: 0; max-width: 76ch; }
   .answers { columns: 1; }
   .game .stage { order: -1; } /* Pip's reaction stays in view above the buttons. */
   .game .buddy { width: min(56vw, 240px); }
-  .ai img, .contact img { width: 220px; }
+  .ai img { width: min(100%, 340px); }
+  .contact img { width: 220px; }
 }
 @media (max-width: 480px) {
   .top nav { font-size: 18px; }
