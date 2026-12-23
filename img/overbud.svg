@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="256" height="256" viewBox="0 0 256 256">
+  <!-- Original OverBud app icon, based on Pip in art.py. -->
+  <defs>
+    <linearGradient id="tile" x2="0.35" y2="1">
+      <stop stop-color="#42aaff"/>
+      <stop offset=".52" stop-color="#455bff"/>
+      <stop offset="1" stop-color="#5420df"/>
+    </linearGradient>
+    <linearGradient id="fin" x2=".3" y2="1">
+      <stop stop-color="#bcf7ff"/>
+      <stop offset=".5" stop-color="#53dafa"/>
+      <stop offset="1" stop-color="#2780bb"/>
+    </linearGradient>
+    <linearGradient id="orange" x2="0" y2="1">
+      <stop stop-color="#ffca4b"/>
+      <stop offset=".48" stop-color="#ffac42"/>
+      <stop offset="1" stop-color="#ff6822"/>
+    </linearGradient>
+    <linearGradient id="armor" x2=".3" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".6" stop-color="#f7f9ff"/>
+      <stop offset="1" stop-color="#c7d9f3"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".25" y2="1">
+      <stop stop-color="#23374c"/>
+      <stop offset=".52" stop-color="#080f1c"/>
+      <stop offset="1" stop-color="#111d30"/>
+    </linearGradient>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#affcff"/>
+      <stop offset=".55" stop-color="#45dfff"/>
+      <stop offset="1" stop-color="#32d5ff"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#00cfff" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#00cfff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="ear" stroke-linejoin="round">
+      <path d="M65 94 10 44 18 95 36 114 8 102 28 151 59 164Z"
+            fill="url(#fin)" stroke="#162643" stroke-width="6"/>
+      <path d="M14 52 49 99 21 93Z M15 109 42 139 35 117Z" fill="#bcf7ff"/>
+      <rect x="11" y="123" width="46" height="75" rx="22"
+            fill="url(#orange)" stroke="#162643" stroke-width="7"/>
+      <rect x="20" y="146" width="16" height="28" rx="7"
+            fill="url(#light)" stroke="#162643" stroke-width="3"/>
+    </g>
+    <path id="eyes" d="M74 144 C77 111 104 111 107 144 M149 144 C152 111 179 111 182 144"/>
+    <path id="smile" d="M104 168 Q128 199 152 168"/>
+  </defs>
+
+  <rect width="256" height="256" rx="56" fill="#3925b7"/>
+  <rect width="256" height="248" rx="56" fill="url(#tile)"/>
+  <path d="M41 19 Q43 33 55 34 Q43 36 41 49 Q39 36 27 34 Q39 33 41 19" fill="#fff"/>
+  <path d="M215 29 Q216 38 225 39 Q216 40 215 49 Q214 40 205 39 Q214 38 215 29" fill="#fff5cf"/>
+  <g fill="none">
+    <ellipse cx="128" cy="24" rx="56" ry="12" stroke="#162643" stroke-width="18"/>
+    <ellipse cx="128" cy="24" rx="56" ry="12" stroke="url(#orange)" stroke-width="12"/>
+    <path d="M75 20 C89 9 167 9 181 20"
+          stroke="#fff5cf" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <use xlink:href="#ear"/>
+  <use xlink:href="#ear" transform="translate(256 0) scale(-1 1)"/>
+
+  <rect x="32" y="52" width="192" height="188" rx="82"
+        fill="#899ab2" stroke="#162643" stroke-width="8"/>
+  <rect x="36" y="56" width="184" height="176" rx="78" fill="url(#armor)"/>
+  <path d="M128 56V80" stroke="#adb9cc" stroke-width="4"/>
+  <path d="M158 64 Q170 67 180 74" fill="none" stroke="#ffac42"
+        stroke-width="9" stroke-linecap="round"/>
+  <rect x="50" y="80" width="156" height="135" rx="60"
+        fill="url(#glass)" stroke="url(#orange)" stroke-width="7"/>
+  <path d="M90 101 Q103 92 128 94" fill="none" stroke="#bcf7ff"
+        stroke-opacity=".25" stroke-width="5" stroke-linecap="round"/>
+
+  <ellipse cx="90" cy="134" rx="38" ry="39" fill="url(#glow)"/>
+  <ellipse cx="166" cy="134" rx="38" ry="39" fill="url(#glow)"/>
+  <ellipse cx="128" cy="179" rx="40" ry="24" fill="url(#glow)"/>
+  <g fill="none" stroke-linecap="round" stroke="#45dfff">
+    <use xlink:href="#eyes" stroke-width="25" stroke-opacity=".13"/>
+    <use xlink:href="#eyes" stroke="url(#light)" stroke-width="16"/>
+    <use xlink:href="#smile" stroke-width="21" stroke-opacity=".13"/>
+    <use xlink:href="#smile" stroke="url(#light)" stroke-width="14"/>
+  </g>
+</svg>

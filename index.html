@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OverBud: a tiny teammate for Overwatch</title>
+<meta name="description" content="OverBud puts a small animated buddy on your screen while you play Overwatch. Pick a character, dress it up and play together. Free for Windows 11.">
+<link rel="icon" href="img/overbud.ico" sizes="any">
+<link rel="icon" href="img/overbud.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#main"><img src="img/overbud.svg" alt="" width="40" height="40">OverBud</a>
+  <nav aria-label="Main">
+    <a href="#dress-up">Dress up</a>
+    <a href="#in-game">In game</a>
+    <a href="#install">Install</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="pitch">
+    <h1>A tiny teammate for your Overwatch games</h1>
+    <p>OverBud floats a small buddy beside your game. It cheers your big plays, keeps you company through the rough ones, and points out things you might have missed.</p>
+    <a class="start" href="https://github.com/andrewwen164/OverBud-Download/releases/latest"><span>Download</span></a>
+    <p class="small">First version coming soon. Free, for 64-bit Windows 11.</p>
+  </div>
+  <div class="stage">
+    <span class="ghost" aria-hidden="true">Pip</span>
+    <p class="bubble"><b>Pip</b>Hey, friend! I'm Pip. Small robot, very big enthusiasm.</p>
+    <img class="buddy float" src="img/pip_idle.webp" width="720" height="780" alt="Pip, a small white robot with glowing cyan fins, an orange halo and a smiling screen for a face">
+    <span class="podium" aria-hidden="true"></span>
+  </div>
+</section>
+
+<section class="dress" id="dress-up">
+  <div class="stage">
+    <span class="ghost" id="look-ghost" aria-hidden="true">Mochi</span>
+    <img class="buddy" id="look" src="img/looks/mochi-party_hat-scarf.webp" width="480" height="520" alt="Mochi wearing a party hat and a scarf">
+    <span class="podium" aria-hidden="true"></span>
+  </div>
+  <form class="picker" id="picker">
+    <h2>Pick a buddy. Dress it up.</h2>
+    <p>Try it here. Everything below is in the app.</p>
+    <fieldset>
+      <legend>Character</legend>
+      <label><input type="radio" name="who" value="pip"><span><img src="img/looks/pip-none-none.webp" alt="" loading="lazy">Pip</span></label>
+      <label><input type="radio" name="who" value="mochi" checked><span><img src="img/looks/mochi-none-none.webp" alt="" loading="lazy">Mochi</span></label>
+      <label><input type="radio" name="who" value="owl"><span><img src="img/looks/owl-none-none.webp" alt="" loading="lazy">Hoot</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>Hat</legend>
+      <label><input type="radio" name="hat" value="none"><span><i></i>None</span></label>
+      <label><input type="radio" name="hat" value="party_hat" checked><span><img src="img/party_hat.webp" alt="" loading="lazy">Party hat</span></label>
+      <label><input type="radio" name="hat" value="beanie"><span><img src="img/beanie.webp" alt="" loading="lazy">Beanie</span></label>
+      <label><input type="radio" name="hat" value="crown"><span><img src="img/crown.webp" alt="" loading="lazy">Crown</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>Outfit</legend>
+      <label><input type="radio" name="outfit" value="none"><span><i></i>None</span></label>
+      <label><input type="radio" name="outfit" value="bow_tie"><span><img src="img/bow_tie.webp" alt="" loading="lazy">Bow tie</span></label>
+      <label><input type="radio" name="outfit" value="scarf" checked><span><img src="img/scarf.webp" alt="" loading="lazy">Scarf</span></label>
+    </fieldset>
+    <p>Got your own character? Add a picture and it becomes your buddy. A wizard hat, a cape and a jetpack are among the items coming later.</p>
+  </form>
+</section>
+
+<section class="game" id="in-game">
+  <div class="words">
+    <h2>It notices. You work out the rest.</h2>
+    <p>Your buddy says what it saw in a few words and leaves the lesson to you. Remarks about a death are saved for the ones that stand out. The rest of the time it just keeps you company. Choose a moment:</p>
+    <div class="moments" id="moments">
+      <button type="button" aria-pressed="true" data-mood="concerned" data-line="You still had Fade.">You died with an escape ready</button>
+      <button type="button" aria-pressed="false" data-mood="concerned" data-line="Back already? That was 12 seconds.">You died right after a respawn</button>
+      <button type="button" aria-pressed="false" data-mood="alert" data-line="That health bar needs a break. Let's find some cover!">Your health is low</button>
+      <button type="button" aria-pressed="false" data-mood="happy" data-line="Ultimate ready! Maximum sparkle achieved!">Your ultimate is ready</button>
+      <button type="button" aria-pressed="false" data-mood="happy" data-line="Triple elimination! My fins can't clap that fast!">You got a triple</button>
+      <button type="button" aria-pressed="false" data-mood="concerned" data-line="A loss deserves a little kindness too. I'm here, friend.">You lost the match</button>
+    </div>
+  </div>
+  <div class="stage">
+    <p class="bubble" aria-live="polite"><b>Pip</b><span id="line">You still had Fade.</span></p>
+    <img class="buddy" id="mood" src="img/pip_concerned.webp" width="720" height="780" alt="Pip reacting">
+  </div>
+</section>
+
+<section class="ai">
+  <img src="img/pip_teaching.webp" width="720" height="780" alt="Pip in a graduate cap and robe, holding a pointer" loading="lazy">
+  <div>
+    <h2>Want actual advice? Call the professor.</h2>
+    <p>AI tips are optional and start switched off. Turn them on and Pip changes into a cap and robe after some deaths to give you one short tip.</p>
+    <p>They use your own OpenAI key, which costs about 1 to 2 cents a tip. For each tip, five screenshots of your game go to OpenAI.</p>
+  </div>
+</section>
+
+<section class="install" id="install">
+  <div>
+    <h2>Set up in five steps</h2>
+    <ol>
+      <li><b>Download the installer.</b> <a href="https://github.com/andrewwen164/OverBud-Download/releases/latest">Get the newest version</a> and open <code>OverBud-Setup</code>.</li>
+      <li><b>Get past the Windows message.</b> Windows may say it doesn't know this app, because it isn't signed yet. If you downloaded it from this page, choose <b>More info</b>, then <b>Run anyway</b>.</li>
+      <li><b>Open OverBud.</b> Read the notice it shows the first time, then pick your buddy.</li>
+      <li><b>Open HUD setup once.</b> This helps your buddy find your health bar on your screen.</li>
+      <li><b>Press START and play.</b> Your buddy appears, and starts watching once Overwatch is in front.</li>
+    </ol>
+  </div>
+  <img class="shot" src="img/app.webp" width="1400" height="902" alt="OverBud's main screen: Pip on a platform, with characters, hats, outfits and a large yellow START button" loading="lazy">
+</section>
+
+<section class="faq" id="faq">
+  <h2>Questions</h2>
+  <div class="answers">
+    <details open><summary>Is it free?</summary><p>Yes. The only thing that can cost money is AI tips, which are off unless you turn them on with your own OpenAI key.</p></details>
+    <details><summary>What does OverBud look at?</summary><p>It reads your screen while you play: your health, your abilities, the scoreboard and messages such as eliminations. It doesn't use your microphone, change the game or press keys.</p></details>
+    <details><summary>Do my screenshots go anywhere?</summary><p>Pictures of your game stay on your computer, unless you turn on AI tips or start an AI review yourself. Those send screenshots to OpenAI.</p></details>
+    <details><summary>Does it work with every hero?</summary><p>Reactions to health, deaths and wins don't depend on your hero. Remarks about an unused escape, such as Fade or Recall, are set up for 36 heroes. So far only Moira and Tracer have been checked on real game pictures.</p></details>
+    <details><summary>Will it slow my game down?</summary><p>It's built to stay light and doesn't run AI on your graphics card. We haven't measured its effect on frame rate yet, so tell us if you notice a difference.</p></details>
+    <details><summary>My buddy says nothing. What should I check?</summary><p>Make sure you pressed START and that Overwatch is the window in front. Then run HUD setup again, especially if you changed your resolution or HUD settings. OverBud also needs Windows' English text reader, which you can add in Windows language settings.</p></details>
+    <details><summary>Windows blocked it completely. Now what?</summary><p>Some Windows 11 PCs have Smart App Control, which blocks unsigned apps with no way to allow just one. Please leave it on. OverBud won't run on that PC until we have a signed version.</p></details>
+    <details><summary>Can I make it quieter?</summary><p>Yes. You can mute it, or turn off the remarks in Settings and keep the company.</p></details>
+    <details><summary>How do I update or remove it?</summary><p>To update, close OverBud and open the newer installer. Your settings stay. To remove it, uninstall OverBud from Windows Settings like any other app.</p></details>
+    <details><summary>Is it finished?</summary><p>No, this is an early version. It will miss things and sometimes get them wrong. Reports from players are how it gets better.</p></details>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div>
+    <h2>Found a bug? Got a hat idea?</h2>
+    <p>Send it over on GitHub. For a bug, say which version you have, your screen resolution and what your buddy did. You need a free GitHub account, and posts are public.</p>
+    <a class="start" href="https://github.com/andrewwen164/OverBud-Download/issues"><span>Get in touch</span></a>
+  </div>
+  <img src="img/owl_happy.webp" width="720" height="780" alt="Hoot, a paper-cutout owl, smiling" loading="lazy">
+</section>
+
+</main>
+
+<footer>
+  <p>OverBud is an independent fan project. It isn't made, endorsed or supported by Blizzard Entertainment. Overwatch is a trademark of Blizzard Entertainment, Inc.</p>
+  <a href="#main">Back to top</a>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
