@@ -3,7 +3,7 @@
 // Dress up: every combination is a picture drawn by OverBud itself.
 const picker = document.getElementById("picker");
 const NAMES = { pip: "Pip", mochi: "Mochi", owl: "Hoot" };
-const ITEMS = { party_hat: "a party hat", beanie: "a beanie", crown: "a crown", bow_tie: "a bow tie", scarf: "a scarf" };
+const ITEMS = { santa_hat: "a Santa hat", christmas_lights: "Christmas lights", party_hat: "a party hat", beanie: "a beanie", crown: "a crown", bow_tie: "a bow tie", scarf: "a scarf" };
 
 function showLook() {
   const { who, hat, outfit } = Object.fromEntries(new FormData(picker));
@@ -23,5 +23,6 @@ moments.addEventListener("click", (event) => {
   if (!chosen) return;
   for (const button of moments.children) button.setAttribute("aria-pressed", button === chosen);
   document.getElementById("line").textContent = chosen.dataset.line;
+  document.getElementById("line").parentElement.classList.toggle("urgent", chosen.dataset.mood === "alert");
   document.getElementById("mood").src = `img/pip_${chosen.dataset.mood}.webp`;
 });
