@@ -29,12 +29,12 @@
   <div class="pitch">
     <h1>A tiny teammate for your Overwatch games</h1>
     <p>OverBud floats a small buddy beside your game. It cheers your big plays, keeps you company through the rough ones, and points out things you might have missed.</p>
-    <a class="start" href="https://github.com/andrewwen164/OverBud-Download/releases/download/v0.5.3/OverBud-Setup-0.5.3.exe"><span>Download</span></a>
-    <p class="small">Free early test version 0.5.3. For 64-bit Windows 11, 60 MB.</p>
+    <a class="start" href="https://github.com/andrewwen164/OverBud-Download/releases/download/v0.5.4/OverBud-Setup-0.5.4.exe"><span>Download</span></a>
+    <p class="small">Free early test version 0.5.4. For 64-bit Windows 11, 60 MB.</p>
   </div>
   <div class="stage">
     <span class="ghost" aria-hidden="true">Pip</span>
-    <p class="bubble"><b>Pip</b>Hey, friend! I'm Pip. Small robot, very big enthusiasm.</p>
+    <p class="bubble">Hey, friend! I'm Pip. Small robot, very big enthusiasm.</p>
     <img class="buddy float" src="img/pip_idle.webp" width="720" height="780" alt="Pip, a small white robot with glowing cyan fins, an orange halo and a smiling screen for a face">
     <span class="podium" aria-hidden="true"></span>
   </div>
@@ -77,18 +77,20 @@
 <section class="game" id="in-game">
   <div class="words">
     <h2>It notices. You work out the rest.</h2>
-    <p>Your buddy says what it saw in a few words and leaves the lesson to you. Remarks about a death are saved for the ones that stand out. The rest of the time it just keeps you company. Choose a moment:</p>
+    <p>Your buddy says what it saw in a few words and leaves the lesson to you. Remarks about a death are saved for the ones that stand out. The others mostly get a silent emote, like a cheer or a tiny tombstone. Choose a moment:</p>
     <div class="moments" id="moments">
-      <button type="button" aria-pressed="true" data-mood="concerned" data-line="You still had Fade.">You died with an escape ready</button>
-      <button type="button" aria-pressed="false" data-mood="concerned" data-line="Back already? That was 12 seconds.">You died right after a respawn</button>
-      <button type="button" aria-pressed="false" data-mood="alert" data-line="That health bar needs a break. Let's find some cover!">Your health is low</button>
-      <button type="button" aria-pressed="false" data-mood="happy" data-line="Ultimate ready! Maximum sparkle achieved!">Your ultimate is ready</button>
-      <button type="button" aria-pressed="false" data-mood="happy" data-line="Triple elimination! My fins can't clap that fast!">You got a triple</button>
-      <button type="button" aria-pressed="false" data-mood="concerned" data-line="A loss deserves a little kindness too. I'm here, friend.">You lost the match</button>
+      <button type="button" aria-pressed="true" data-mood="concerned" data-look="ears" data-line="You still had Fade.">You died with an escape ready</button>
+      <button type="button" aria-pressed="false" data-mood="concerned" data-look="ears" data-line="Back already? That was 12 seconds.">You died right after a respawn</button>
+      <button type="button" aria-pressed="false" data-mood="alert" data-look="ears urgent" data-line="That health bar needs a break. Let's find some cover!">Your health is low</button>
+      <button type="button" aria-pressed="false" data-mood="happy" data-look="ears" data-line="Ultimate ready! Maximum sparkle achieved!">Your ultimate is ready</button>
+      <button type="button" aria-pressed="false" data-mood="happy" data-look="ears" data-line="Triple elimination! My fins can't clap that fast!">You got a triple</button>
+      <button type="button" aria-pressed="false" data-mood="concerned" data-look="" data-line="A loss deserves a little kindness too. I'm here, friend.">You lost the match</button>
+      <button type="button" aria-pressed="false" data-mood="happy" data-look="note" data-line="New best! 11 Biotic Orb kills. Your old best was 8.">You beat a personal best</button>
+      <button type="button" aria-pressed="false" data-mood="happy" data-look="note" data-line="You had the most healing in the game!">You topped the scoreboard</button>
     </div>
   </div>
   <div class="stage">
-    <p class="bubble" aria-live="polite"><b>Pip</b><span id="line">You still had Fade.</span></p>
+    <p class="bubble ears" aria-live="polite"><i></i><span id="line">You still had Fade.</span></p>
     <img class="buddy" id="mood" src="img/pip_concerned.webp" width="720" height="780" alt="Pip reacting">
   </div>
 </section>
@@ -107,7 +109,7 @@
   <div>
     <h2>Set up in five steps</h2>
     <ol>
-      <li><b>Download the installer.</b> <a href="https://github.com/andrewwen164/OverBud-Download/releases/download/v0.5.3/OverBud-Setup-0.5.3.exe">Get the newest version</a> and open <code>OverBud-Setup-0.5.3.exe</code>.</li>
+      <li><b>Download the installer.</b> <a href="https://github.com/andrewwen164/OverBud-Download/releases/download/v0.5.4/OverBud-Setup-0.5.4.exe">Get the newest version</a> and open <code>OverBud-Setup-0.5.4.exe</code>.</li>
       <li><b>Get past the Windows message.</b> Windows may say it doesn't know this app, because it isn't signed yet. If you downloaded it from this page, choose <b>More info</b>, then <b>Run anyway</b>.</li>
       <li><b>Open OverBud.</b> Read the notice it shows the first time, then pick your buddy.</li>
       <li><b>Open HUD setup once.</b> This helps your buddy find your health bar on your screen.</li>

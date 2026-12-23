@@ -23,6 +23,6 @@ moments.addEventListener("click", (event) => {
   if (!chosen) return;
   for (const button of moments.children) button.setAttribute("aria-pressed", button === chosen);
   document.getElementById("line").textContent = chosen.dataset.line;
-  document.getElementById("line").parentElement.classList.toggle("urgent", chosen.dataset.mood === "alert");
+  document.getElementById("line").parentElement.className = `bubble ${chosen.dataset.look}`;
   document.getElementById("mood").src = `img/pip_${chosen.dataset.mood}.webp`;
 });
