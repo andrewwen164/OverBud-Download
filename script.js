@@ -1,25 +1,58 @@
 "use strict";
 
-// Dress up: every combination is a picture drawn by OverBud itself.
-const picker = document.getElementById("picker");
-const NAMES = { pip: "Pip", mochi: "Mochi", owl: "Hoot" };
-const ITEMS = { santa_hat: "a Santa hat", christmas_lights: "Christmas lights", party_hat: "a party hat", beanie: "a beanie", crown: "a crown", bow_tie: "a bow tie", scarf: "a scarf" };
+// Meet the buddies: what each one says and does, in turn. Both come from the app.
+// A sheet has six drawings in a row. Each step is [drawings, how many milliseconds each one stays].
+const BUDDIES = {
+  pip: { rows: 6, blink: 1, acts: [
+    ["Systems cozy. Friendship online. Hello again!", [[[2,3,4,5,6,7,8,9,10,11,12],80],[[13],1200]]],
+    ["Daily system check: halo on, fins on, friend found.", [[[14,15,16,17,18,19,20,21,22,23,24,17,25,26,27,28],125]]],
+    ["You're my favorite player. Small sample, strong result.", [[[29,30,29,31,32,31,29,30,29,31,32,31],100],[[13],1200]]],
+  ] },
+  mochi: { rows: 3, blink: 1, acts: [
+    ["I'm blinking at you slowly. It means I love you.", [[[2,3,4],120],[[1],750],[[4,3,2],120],[[0],1100],[[2,3,4],120],[[1],750],[[4,3,2],120]]],
+    ["I'm kneading this. I don't know why.", [[[5],420],[[6],100],[[7],420],[[6],100],[[5],420],[[6],100],[[7],420],[[6],100],[[5],420],[[6],100],[[7],420],[[6],100],[[8],420],[[9],100],[[10],500],[[9],100],[[8],420],[[6],100],[[7],420]]],
+    ["I put my face on you. Now you smell like me. Good.", [[[11],160],[[12],500],[[13],90],[[14],500],[[13],90],[[12],550],[[11],400]]],
+  ] },
+  owl: { rows: 2, blink: null, acts: [
+    ["Let me turn that over in my head. It turns quite far.", [[[1,2],120],[[3],900],[[4],120],[[5],500],[[4],120],[[3],160],[[2,1],120]]],
+    ["I'm always up for a late game. I'm an owl.", [[[6,7,8,7,6,7,9],200]]],
+    ["People say I'm a good listener. These aren't even my ears.", [[[10],1100],[[0],120],[[11],1100]]],
+  ] },
+};
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const bubbles = document.querySelectorAll(".pal .bubble");
 
-function showLook() {
-  const { who, hat, outfit } = Object.fromEntries(new FormData(picker));
-  const worn = [hat, outfit].filter((item) => item in ITEMS).map((item) => ITEMS[item]);
-  const look = document.getElementById("look");
-  look.src = `img/looks/${who}-${hat}-${outfit}.webp`;
-  look.alt = NAMES[who] + (worn.length ? " wearing " + worn.join(" and ") : "");
-  document.getElementById("look-ghost").textContent = NAMES[who];
-  // Hoot is made of paper, so his items are too.
-  for (const choice of picker.querySelectorAll("[name=hat], [name=outfit]")) {
-    const card = choice.parentElement.querySelector("img");
-    if (card) card.src = `img/${who === "owl" ? "paper/" : ""}${choice.value}.webp`;
-  }
+for (const pal of document.querySelectorAll(".pal")) {
+  const { rows, blink, acts } = BUDDIES[pal.dataset.who];
+  const sheet = pal.querySelector(".sprite img");
+  const bubble = pal.querySelector(".bubble");
+  let next = 0;
+  let timer = 0;
+
+  const show = (drawing) => {
+    sheet.style.transform = `translate(${(drawing % 6) * (-100 / 6)}%, ${Math.floor(drawing / 6) * (-100 / rows)}%)`;
+  };
+  const play = (steps) => {
+    clearTimeout(timer);
+    const [step, ...later] = steps;
+    show(step ? step[0] : 0);
+    timer = step ? setTimeout(play, step[1], later) : setTimeout(idle, 3000 + Math.random() * 4000);
+  };
+  const idle = () => {
+    if (blink !== null && !calm.matches) play([[blink, 150]]);
+  };
+
+  pal.querySelector("button").addEventListener("click", () => {
+    const [line, act] = acts[next];
+    next = (next + 1) % acts.length;
+    for (const other of bubbles) other.classList.toggle("quiet", other !== bubble);
+    bubble.textContent = line;
+    const steps = act.flatMap(([drawings, time]) => drawings.map((drawing) => [drawing, time]));
+    // Without motion, only the drawing that stays longest.
+    play(calm.matches ? [[steps.reduce((a, b) => (b[1] > a[1] ? b : a))[0], 2500]] : steps);
+  });
+  play([]);
 }
-picker.addEventListener("change", showLook);
-showLook(); // A browser may restore an earlier choice after a reload.
 
 // In game: the lines come from the app.
 const moments = document.getElementById("moments");
