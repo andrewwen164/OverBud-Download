@@ -13,11 +13,6 @@ const BUDDIES = {
     ["I'm kneading this. I don't know why.", [[[5],420],[[6],100],[[7],420],[[6],100],[[5],420],[[6],100],[[7],420],[[6],100],[[5],420],[[6],100],[[7],420],[[6],100],[[8],420],[[9],100],[[10],500],[[9],100],[[8],420],[[6],100],[[7],420]]],
     ["I put my face on you. Now you smell like me. Good.", [[[11],160],[[12],500],[[13],90],[[14],500],[[13],90],[[12],550],[[11],400]]],
   ] },
-  rock: { rows: 1, blink: null, acts: [ // He never moves.
-    ["Hello. I'm Rocky. I'm a rock. That's all of it.", [[[0],1000]]],
-    ["A snail overtook me. I let it.", [[[0],1000]]],
-    ["I was a mountain once. I downsized.", [[[0],1000]]],
-  ] },
   owl: { rows: 2, blink: null, acts: [
     ["Let me turn that over in my head. It turns quite far.", [[[1,2],120],[[3],900],[[4],120],[[5],500],[[4],120],[[3],160],[[2,1],120]]],
     ["I'm always up for a late game. I'm an owl.", [[[6,7,8,7,6,7,9],200]]],
@@ -27,7 +22,7 @@ const BUDDIES = {
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const bubbles = document.querySelectorAll(".pal .bubble");
 
-for (const pal of document.querySelectorAll(".pal")) {
+for (const pal of document.querySelectorAll(".pal[data-who]")) {
   const { rows, blink, acts } = BUDDIES[pal.dataset.who];
   const sheet = pal.querySelector(".sprite img");
   const bubble = pal.querySelector(".bubble");
