@@ -13,10 +13,10 @@ const BUDDIES = {
     ["I'm kneading this. I don't know why.", [[[5],420],[[6],100],[[7],420],[[6],100],[[5],420],[[6],100],[[7],420],[[6],100],[[5],420],[[6],100],[[7],420],[[6],100],[[8],420],[[9],100],[[10],500],[[9],100],[[8],420],[[6],100],[[7],420]]],
     ["I put my face on you. Now you smell like me. Good.", [[[11],160],[[12],500],[[13],90],[[14],500],[[13],90],[[12],550],[[11],400]]],
   ] },
-  rock: { rows: 4, blink: null, acts: [
-    ["A bird sat on me once. We don't talk about it.", [[[1],350],[[2],800],[[3],140],[[2],200],[[3],140],[[2],500],[[4],1300],[[5],300],[[6],700]]],
-    ["A snail overtook me. I let it.", [[[7,8,9,10,11,12,13],750]]],
-    ["A pebble left me this morning. They grow up so fast.", [[[14],500],[[15],120],[[16],100],[[17],1600],[[18],600],[[19],500]]],
+  rock: { rows: 1, blink: null, acts: [ // He never moves.
+    ["Hello. I'm Rocky. I'm a rock. That's all of it.", [[[0],1000]]],
+    ["A snail overtook me. I let it.", [[[0],1000]]],
+    ["I was a mountain once. I downsized.", [[[0],1000]]],
   ] },
   owl: { rows: 2, blink: null, acts: [
     ["Let me turn that over in my head. It turns quite far.", [[[1,2],120],[[3],900],[[4],120],[[5],500],[[4],120],[[3],160],[[2,1],120]]],
