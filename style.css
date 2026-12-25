@@ -58,8 +58,8 @@ section { padding-block: clamp(48px, 7vw, 96px); display: grid; grid-template-co
 
 .meet { background: var(--panel); display: block; padding-block: clamp(40px, 5vw, 64px); }
 .meet > p { color: var(--haze); font-size: 19px; margin-bottom: 0; }
-.pals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 44px); }
-.pal { display: grid; grid-template-rows: 112px auto auto; justify-items: center; align-items: end; text-align: center; }
+.pals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 36px); }
+.pal { display: grid; grid-template-rows: 132px auto auto; justify-items: center; align-items: end; text-align: center; }
 .pal .bubble { margin: 0 0 4px; max-width: 300px; font-size: 18px; transition: opacity .15s; }
 .quiet { opacity: 0; }
 .bubble.thought { border-radius: 32px; }
@@ -109,6 +109,10 @@ summary:hover { color: #3a4fe0; }
 
 footer { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 12px 40px; justify-content: space-between; color: var(--haze); font-size: 15px; }
 footer p { margin: 0; max-width: 76ch; }
+
+@media (max-width: 1080px) {
+  .pals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 @media (max-width: 820px) {
   section, .ai, .install { grid-template-columns: minmax(0, 1fr); }
